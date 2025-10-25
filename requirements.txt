@@ -1,0 +1,4 @@
+pandas==2.3.2
+openai==1.102.0
+unsloth==2025.8.10
+PyYAML==6.0.2

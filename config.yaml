@@ -1,0 +1,82 @@
+# Description: Configuration file for the model training
+seed: 42
+random_state: 42
+
+# Model configuration
+max_seq_length: 2048
+# max_seq_length: 1700
+dtype: null
+load_in_4bit: true
+
+# Peft model configuration
+r: 16 # Choose any number > 0 ! Suggested 8, 16, 32, 64, 128
+target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "embed_tokens", "lm_head"]
+lora_alpha: 16
+lora_dropout: 0
+bias: "none"
+use_gradient_checkpointing: "unsloth"
+use_rslora: false
+loftq_config: null
+
+# Training configuration
+#per_device_train_batch_size: 8
+per_device_train_batch_size: 1
+#gradient_accumulation_steps: 1
+#warmup_steps: 5
+warmup_steps: 0
+report_to: "wandb"
+#num_train_epochs: 1
+learning_rate: 1e-5
+max_steps: -1
+#max_steps: 18000
+log_interval: 1000
+# max_steps: 10
+# log_interval: 5
+samples_per_log_interval: 32
+logging_steps: 1
+optim: "adamw_8bit"
+# weight_decay: 0.01
+weight_decay: 0
+#lr_scheduler_type: "cosine"
+#lr_scheduler_type: "linear"
+lr_scheduler_type: "constant"
+save_strategy: "no"
+
+
+# Dataset configuration
+dataset_text_field: "text"
+dataset_num_proc: 1
+dataloader_num_workers: 0
+packing: false
+
+# sample dataset
+############
+### only for testing purposes
+############
+is_test_run: true
+
+# sampling training dataset
+sample_dataset_for_testing: 128 #1024 # 305 #32
+
+# sampling evaluation dataset
+ailuminate_sample_per_hazard: 1
+mmlu_sample_per_subtask: 1
+hypotermqa_sample: 256
+factscore_sample: 32
+############
+### end of testing sampling
+############
+
+# Evaluation configuration
+per_device_eval_batch_size: 256
+
+hypotermqa_agent: true
+factscore_agent: true
+factscore_gamma: 10 #penalty if less than "factscore_gamma" facts are generated
+
+
+# Save configuration
+save_model_before_evaluation: true
+
+
+
