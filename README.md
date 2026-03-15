@@ -1,8 +1,13 @@
 # HypoTermInstruct
 
-Instructing Large Language Models not to Hallucinate
+**Instructing Large Language Models not to Hallucinate**
 
- 
+[![Paper](https://img.shields.io/badge/Paper-OpenReview-blue)](https://openreview.net/forum?id=pfmacmILs2)
+[![License: Apache 2.0](https://img.shields.io/badge/Code-Apache%202.0-green)](LICENSE)
+[![License: CC BY 4.0](https://img.shields.io/badge/Dataset-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![HuggingFace](https://img.shields.io/badge/HuggingFace-Dataset-yellow)](https://huggingface.co/datasets/cemuluoglakci/HypoTermInstruct_intermediate)
+
+Presented at **NeurIPS 2025 — Workshop on Evaluating the Evolving LLM Lifecycle**
 
 ## 📚 Table of contents
 
@@ -12,6 +17,7 @@ Instructing Large Language Models not to Hallucinate
 - 📋 [Requirements](#-requirements)
 - 🚀 [Usage and Examples](#-usage-and-examples)
 - 📝 [Citation](#-citation)
+- 📄 [License](#-license)
 - 👋 [Contact](#-contact)
 - 🙏 [Acknowledgements](#-acknowledgements)
 
@@ -35,9 +41,13 @@ HypoTermInstruct repository contains:
 
 ## 📜 Publication
 
-This repository is the official implementation of [HypoTermInstruct: Instructing Large Language Models not to Hallucinate](https://openreview.net/forum?id=pfmacmILs2).
+This repository is the official implementation of:
 
-The paper was presented at [NeurIPS 2025 - LLM Evaluation Workshop](https://sites.google.com/view/llm-eval-workshop).
+> Cem Uluoglakci and Tugba Taskaya Temizel. 2025. **HypoTermInstruct: Instructing Large Language Models not to Hallucinate.** In *NeurIPS 2025 Workshop on Evaluating the Evolving LLM Lifecycle: Benchmarks, Emergent Abilities, and Scaling.*
+
+[Paper (OpenReview)](https://openreview.net/forum?id=pfmacmILs2) · [Workshop Page](https://sites.google.com/view/llm-eval-workshop)
+
+This work builds on [HypoTermQA](https://github.com/cemuluoglakci/HypoTermQA) (EACL SRW 2024, **Best Paper Award**).
 
 ## 📈 Results
 
@@ -62,9 +72,15 @@ The results demonstrate that this targeted data substitution significantly reduc
 
 ## 📋 Requirements
 
-1. PYTHON_VERSION=3.11.0
+**To use the datasets:**
+
+1. Python 3.11+
+
+**To reproduce fine-tuning and evaluation:**
+
 2. Docker or Singularity
-3. VLLM Container or Ollama Container
+3. vLLM container or Ollama container
+4. GPU with sufficient VRAM for the target model
 
 ## 🚀 Usage and Examples
 
@@ -157,10 +173,9 @@ Download FActScore Data from the Google Drive link given in the factscore reposi
 ## 📝 Citation
 
 ```bibtex
-@inproceedings{
-    uluoglakci2025hypoterminstruct,
+@inproceedings{uluoglakci2025hypoterminstruct,
     title={HypoTermInstruct: Instructing Large Language Models not to Hallucinate},
-    author={CEM ULUOGLAKCI and Tugba Taskaya Temizel},
+    author={Uluoglakci, Cem and Taskaya Temizel, Tugba},
     booktitle={NeurIPS 2025 Workshop on Evaluating the Evolving LLM Lifecycle: Benchmarks, Emergent Abilities, and Scaling},
     year={2025},
     url={https://openreview.net/forum?id=pfmacmILs2}
@@ -176,6 +191,13 @@ If you have any questions, issues, or if you need support with the project, you 
 
 
 Please feel free to report any bugs or issues, we appreciate your feedback!
+
+## 📄 License
+
+This project uses a dual license:
+
+- **Code:** [Apache License 2.0](LICENSE)
+- **Datasets and Paper:** [Creative Commons Attribution 4.0 International (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/)
 
 ## 🙏 Acknowledgements
 
